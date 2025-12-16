@@ -1,0 +1,29 @@
+{% extends "layout.html" %} {% block title %}Login{% endblock %} {% block body
+%}
+<div>
+  <h1>Log In</h1>
+  <form action="/login" method="post">
+    <div>
+      <input
+        autofocus
+        autocomplete="off"
+        name="email"
+        type="email"
+        placeholder="Email"
+      />
+    </div>
+    <div>
+      <input
+        autocomplete="off"
+        name="password"
+        type="password"
+        placeholder="Password"
+      />
+    </div>
+    <div>
+      <button type="submit">Log in</button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

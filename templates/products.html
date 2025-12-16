@@ -1,0 +1,70 @@
+{% extends "layout.html" %} {% block title %} Products {% endblock %} {% block
+body %}
+
+<h1 class="mb-4 text-primary fw-bold">Products</h1>
+
+<div class="table-responsive">
+  <table
+    class="table table-hover table-bordered align-middle text-center shadow-sm rounded"
+  >
+    <thead class="table-primary text-dark">
+      <th>Name</th>
+      <th>Price (USD)</th>
+      <th>Quantity (unit)</th>
+      <th>Total price</th>
+      <th>Edit product</th>
+    </thead>
+    <tbody class="table-light">
+      {% for product in products %}
+      <tr>
+        <td class="fw-semibold">{{ product[0] }}</td>
+        <td>{{ product[1] | usd }}</td>
+        <td>{{ product[2] }}</td>
+        <td>{{ product[3] | usd }}</td>
+        <td class="d-flex justify-content-center gap-2">
+          <a href="/stockin">
+            <button class="btn btn-sm btn-outline-success fw-semibold">
+              Add Stock
+            </button>
+          </a>
+          <a href="/stockout">
+            <button class="btn btn-sm btn-outline-danger fw-semibold">
+              Remove Stock
+            </button>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot class="table-secondary fw-bold" id="total-row">
+      <tr>
+        <td colspan="3" class="text-center fw-bold">Entire value</td>
+        <td class="fw-bold">{{ entire_value | usd }}</td>
+        <td></td>
+        <!-- خلي العمود الأخير فاضي -->
+      </tr>
+    </tfoot>
+
+    <!-- زرار التحكم يكون برا الجدول -->
+    <button id="toggle-btn" class="btn btn-sm btn-outline-secondary mb-2">
+      Hide Total Row
+    </button>
+
+    <script>
+      const row = document.getElementById("total-row");
+      const btn = document.getElementById("toggle-btn");
+
+      btn.addEventListener("click", () => {
+        if (row.style.display === "none") {
+          row.style.display = ""; // إظهار الصف
+          btn.textContent = "Hide Total Row";
+        } else {
+          row.style.display = "none"; // إخفاء الصف
+          btn.textContent = "Show Total Row";
+        }
+      });
+    </script>
+  </table>
+</div>
+
+{% endblock %}
